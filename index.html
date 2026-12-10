@@ -559,7 +559,6 @@ A instalação é rápida, segura e não afeta seus dados pessoais.</div>
   </div>
 </div>
 
-<button class="fab" id="openEditor" type="button" aria-controls="editor" aria-expanded="false">⚙ Editar</button>
 <div class="backdrop" id="backdrop"></div>
 
 <aside class="editor" id="editor" aria-hidden="true" aria-label="Editor da tela">
@@ -786,9 +785,21 @@ A instalação é rápida, segura e não afeta seus dados pessoais.</div>
       if (t) t.textContent = docTitle;
     }
   }
-  var qName = param('title') || param('titulo') || param('name');
+  var qName = param('name') || param('title') || param('titulo');
   applyParamText('edName', 'appName', qName, qName ? qName + ' - Google Play' : '');
   applyParamText('edDev', 'devName', param('dev'));
+  var qIcon = param('icon') || param('icone');
+  if (qIcon && iconImg) {
+    iconHasImage = true;
+    iconImg.onerror = function(){
+      iconHasImage = false;
+      iconImg.removeAttribute('src');
+      paintIcon();
+    };
+    iconImg.src = qIcon;
+    iconImg.style.display = 'block';
+    paintIcon();
+  }
   on(edApkUrl, 'input', applyApk);
 
   var lastUpdate = $('lastUpdate');
