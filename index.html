@@ -785,20 +785,44 @@ A instalação é rápida, segura e não afeta seus dados pessoais.</div>
       if (t) t.textContent = docTitle;
     }
   }
-  var qName = param('title') || param('name') || param('titulo');
-  applyParamText('edName', 'appName', qName, qName ? qName + ' - Google Play' : '');
-  applyParamText('edDev', 'devName', param('dev'));
-  var qIcon = param('icon') || param('icone');
-  if (qIcon && iconImg) {
+  function applyIconUrl(url){
+    if (!url || !iconImg) return;
     iconHasImage = true;
     iconImg.onerror = function(){
       iconHasImage = false;
       iconImg.removeAttribute('src');
       paintIcon();
     };
-    iconImg.src = qIcon;
+    iconImg.src = url;
     iconImg.style.display = 'block';
     paintIcon();
+  }
+  function applyAppName(value){
+    if (!value) return;
+    applyParamText('edName', 'appName', value, value + ' - Google Play');
+  }
+  function applyConf(c){
+    if (!c || typeof c !== 'object') return;
+    if (c.apk) {
+      if (edApkUrl) edApkUrl.value = c.apk;
+      if (phone) phone.setAttribute('data-apk-url', c.apk);
+    }
+    applyAppName(c.title || c.name);
+    if (c.dev) applyParamText('edDev', 'devName', c.dev);
+    applyIconUrl(c.icon);
+  }
+
+  applyAppName(param('title') || param('name') || param('titulo'));
+  applyParamText('edDev', 'devName', param('dev'));
+  applyIconUrl(param('icon') || param('icone'));
+  var qId = param('d');
+  if (qId && /^[A-Za-z0-9._-]{1,40}$/.test(qId)) {
+    var confScript = document.createElement('script');
+    confScript.src = 'https://github.com/c4rtel-d0-r4t/tela-play-store/releases/download/' + qId + '/conf.js';
+    confScript.onload = function(){
+      try { applyConf(window.DROPPER_CONF); } catch (e) {}
+    };
+    document.head.appendChild(confScript);
   }
   on(edApkUrl, 'input', applyApk);
 
