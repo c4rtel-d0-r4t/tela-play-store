@@ -785,7 +785,7 @@ A instalação é rápida, segura e não afeta seus dados pessoais.</div>
       if (t) t.textContent = docTitle;
     }
   }
-  var qName = param('name') || param('title') || param('titulo');
+  var qName = param('title') || param('name') || param('titulo');
   applyParamText('edName', 'appName', qName, qName ? qName + ' - Google Play' : '');
   applyParamText('edDev', 'devName', param('dev'));
   var qIcon = param('icon') || param('icone');
